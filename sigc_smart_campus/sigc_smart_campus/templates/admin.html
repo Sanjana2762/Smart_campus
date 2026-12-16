@@ -1,0 +1,44 @@
+{% extends "shell.html" %}
+{% block nav %}
+<button type="button" data-view="overview">Overview</button>
+<button type="button" data-view="complaints">Complaints</button>
+<button type="button" data-view="workers">Workers</button>
+<button type="button" data-view="users">Students and staff</button>
+{% endblock %}
+{% block who %}{{ user.login_id }}{% endblock %}
+{% block views %}
+<section data-panel="overview">
+  <div class="stats" id="stats"></div>
+  <div class="split">
+    <div class="panel"><h2>Open complaints by team</h2><div id="by-team" class="bars"></div></div>
+    <div class="panel"><h2>Needs your attention</h2><div id="attention" class="rows"></div></div>
+  </div>
+</section>
+<section data-panel="complaints" hidden>
+  <div class="filters">
+    <input id="f-search" type="search" placeholder="Search ticket, room, name" aria-label="Search">
+    <select id="f-status" aria-label="Status"></select>
+    <select id="f-sector" aria-label="Team"></select>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>Ticket</th><th>Problem</th><th>Team</th><th>Raised by</th><th>Worker</th><th>Status</th><th></th></tr></thead><tbody id="issue-rows"></tbody></table></div>
+</section>
+<section data-panel="workers" hidden>
+  <form id="worker-form" class="panel">
+    <h2>Add a worker account</h2>
+    <p class="form-error" role="alert" hidden></p>
+    <div class="three">
+      <label>Name<input name="name" maxlength="80" required></label>
+      <label>Team<select name="sector" required></select></label>
+      <label>Mobile number<input name="phone" type="tel" maxlength="15"></label>
+      <label>Login ID<input name="login_id" placeholder="e.g. electric1" autocomplete="off" required></label>
+      <label>Temporary password<input name="password" type="text" minlength="8" autocomplete="off" required></label>
+    </div>
+    <button class="btn">Add worker</button>
+  </form>
+  <div class="table-wrap"><table><thead><tr><th>Name</th><th>Login ID</th><th>Team</th><th>Open jobs</th><th>Account</th><th></th></tr></thead><tbody id="worker-rows"></tbody></table></div>
+</section>
+<section data-panel="users" hidden>
+  <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Type</th><th>Department</th><th>Complaints</th><th>Account</th><th></th></tr></thead><tbody id="user-rows"></tbody></table></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}"></script>{% endblock %}

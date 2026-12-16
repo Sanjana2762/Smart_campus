@@ -1,0 +1,29 @@
+{% extends "auth_base.html" %}
+{% block form %}
+{% if portal == 'worker' %}
+  <div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="ta" lang="ta">தமிழ்</button></div>
+{% endif %}
+<h1 {% if portal=='worker' %}data-i18n="worker_login"{% endif %}>{{ {'user':'Student and staff login','worker':'Worker login','admin':'Admin login'}[portal] }}</h1>
+<form id="login-form" data-portal="{{ portal }}">
+  <p class="form-error" role="alert" hidden></p>
+  {% if portal == 'worker' %}
+    <label><span data-i18n="login_id">Login ID</span><input name="login_id" autocomplete="username" required></label>
+    <label><span data-i18n="password">Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn big" data-i18n="log_in">Log in</button>
+    <p class="fine" data-i18n="worker_help">Your login ID and first password are given by the administrator.</p>
+  {% else %}
+    <label>College email ID<input name="login_id" type="email" placeholder="yourname@{{ domain }}" autocomplete="username" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn big">Log in</button>
+  {% endif %}
+  {% if portal == 'user' %}
+    <p class="links"><a href="/register">Create account</a><a href="/forgot">Forgot password?</a></p>
+  {% endif %}
+</form>
+<p class="other-logins">
+  {% if portal != 'user' %}<a href="/login/user">Student and staff login</a>{% endif %}
+  {% if portal != 'worker' %}<a href="/login/worker">Worker login</a>{% endif %}
+  {% if portal != 'admin' %}<a href="/login/admin">Admin login</a>{% endif %}
+</p>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/auth.js') }}"></script>{% endblock %}

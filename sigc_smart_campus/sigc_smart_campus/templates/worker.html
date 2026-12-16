@@ -1,0 +1,14 @@
+{% extends "shell.html" %}
+{% block nav %}
+<button type="button" data-view="new" data-i18n="tab_new">New jobs</button>
+<button type="button" data-view="progress" data-i18n="tab_progress">In progress</button>
+<button type="button" data-view="done" data-i18n="tab_done">Finished</button>
+{% endblock %}
+{% block who %}<span id="team-name" data-sector="{{ user.sector }}"></span>{% endblock %}
+{% block tools %}
+<div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="ta" lang="ta">தமிழ்</button></div>
+{% endblock %}
+{% block views %}
+<div id="list" class="cards" data-lang-saved="{{ user.lang }}"></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/worker.js') }}"></script>{% endblock %}

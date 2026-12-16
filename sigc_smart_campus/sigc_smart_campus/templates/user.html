@@ -1,0 +1,38 @@
+{% extends "shell.html" %}
+{% block nav %}
+<button type="button" data-view="mine">My complaints</button>
+<button type="button" data-view="new">Raise a complaint</button>
+{% endblock %}
+{% block who %}{{ user.role|title }} &middot; {{ user.login_id }}{% endblock %}
+{% block views %}
+<section data-panel="mine">
+  <div class="stats" id="stats"></div>
+  <div id="list" class="cards"></div>
+</section>
+<section data-panel="new" hidden>
+  <form id="issue-form" class="panel">
+    <p class="form-error" role="alert" hidden></p>
+    <div class="two">
+      <label>Kind of problem<select name="sector" required></select></label>
+      <label>What is wrong?<select name="issue_type" required></select></label>
+    </div>
+    <div class="two">
+      <label>Block<select name="block" required></select></label>
+      <label>Room or spot<input name="room" maxlength="40" placeholder="e.g. 101, or Ground floor washroom" required></label>
+    </div>
+    <div class="duplicate" id="duplicate" role="alert" hidden></div>
+    <label>Describe the problem<textarea name="description" rows="3" maxlength="600" minlength="5" required></textarea></label>
+    <label class="drop">Photo of the problem
+      <input name="photo" type="file" accept="image/jpeg,image/png,image/webp">
+      <img id="preview" alt="Selected photo" hidden>
+      <small>JPG, PNG or WEBP, up to 8 MB.</small>
+    </label>
+    <fieldset><legend>How soon is it needed?</legend>
+      <label class="radio"><input type="radio" name="priority" value="Normal" checked> Normal</label>
+      <label class="radio"><input type="radio" name="priority" value="Urgent"> Urgent: safety risk or class affected</label>
+    </fieldset>
+    <button class="btn big">Raise complaint</button>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/user.js') }}"></script>{% endblock %}

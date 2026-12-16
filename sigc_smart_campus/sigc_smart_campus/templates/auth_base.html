@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block body_class %}auth{% endblock %}
+{% block body %}
+<aside class="auth-art">
+  <a href="/" class="logo-disc"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="Shrimati Indira Gandhi College, since 1984"></a>
+  <p>SIGC Smart Campus</p>
+</aside>
+<main class="auth-main"><div class="auth-box">{% block form %}{% endblock %}</div></main>
+{% endblock %}

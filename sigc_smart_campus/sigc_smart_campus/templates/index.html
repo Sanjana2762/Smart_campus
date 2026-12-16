@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block body %}
+<header class="site-head">
+  <a class="brand" href="/">
+    <img src="{{ url_for('static', filename='img/crest.png') }}" alt="">
+    <span><strong>Shrimati Indira Gandhi College</strong>SIGC Smart Campus</span>
+  </a>
+  <nav><a href="#portals">Log in</a><a class="btn gold" href="/register">Create account</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <h1>Report it once. The right team gets it.</h1>
+      <p>Raise a campus complaint with a photo. It goes straight to the electrical, plumbing, IT or maintenance team, and you can follow it until it is fixed.</p>
+      <p class="hero-actions"><a class="btn gold big" href="/login/user">Raise a complaint</a></p>
+      <p class="fine">For students and staff with an @{{ domain }} email ID.</p>
+    </div>
+    <div class="router" aria-label="See which team handles a problem">
+      <h2>Who will fix it?</h2>
+      <div id="problem-chips" class="chips"></div>
+      <div class="router-line" aria-hidden="true"></div>
+      <ul id="team-list"></ul>
+    </div>
+  </section>
+  <section id="portals" class="portals">
+    <h2>Choose your login</h2>
+    <div class="portal-grid">
+      <a href="/login/user"><h3>Students and staff</h3><p>Raise complaints and track their progress.</p><span class="btn">Student and staff login</span></a>
+      <a href="/login/worker"><h3>Maintenance workers</h3><p>See your team's jobs and update them. <span lang="ta">தமிழிலும் பயன்படுத்தலாம்.</span></p><span class="btn">Worker login</span></a>
+      <a href="/login/admin"><h3>Administrator</h3><p>Monitor every complaint and manage worker accounts.</p><span class="btn">Admin login</span></a>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Shrimati Indira Gandhi College, since 1984">
+  <p>SIGC Smart Campus: Automated Grievance and Issue Management System</p>
+</footer>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/home.js') }}"></script>{% endblock %}

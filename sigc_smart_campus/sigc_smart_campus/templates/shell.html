@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block body_class %}app {{ portal }}{% endblock %}
+{% block body %}
+<nav class="side">
+  <div class="side-brand"><img src="{{ url_for('static', filename='img/crest.png') }}" alt="SIGC crest"><strong>SIGC<br>Smart Campus</strong></div>
+  <div class="side-nav">{% block nav %}{% endblock %}</div>
+  <div class="side-foot">
+    <p><strong>{{ user.name }}</strong><span>{% block who %}{% endblock %}</span></p>
+    <button type="button" id="password-btn" data-i18n="change_password">Change password</button>
+    <button type="button" id="logout-btn" data-i18n="log_out">Log out</button>
+  </div>
+</nav>
+<main class="content">
+  <header class="top">
+    <h1 id="view-title"></h1>
+    <div class="top-tools">{% block tools %}{% endblock %}<span class="live" id="live"><i></i><span data-i18n="live">Live</span></span></div>
+  </header>
+  {% block views %}{% endblock %}
+</main>
+<dialog id="modal"><button type="button" class="close" aria-label="Close">&times;</button><div id="modal-body"></div></dialog>
+<dialog id="password-modal">
+  <button type="button" class="close" aria-label="Close">&times;</button>
+  <h2 data-i18n="change_password">Change password</h2>
+  <form id="password-form" data-portal="{{ portal }}">
+    <p class="form-error" role="alert" hidden></p>
+    <label><span data-i18n="current_password">Current password</span><input name="old" type="password" autocomplete="current-password" required></label>
+    <label><span data-i18n="new_password">New password</span><input name="new" type="password" minlength="8" autocomplete="new-password" required><small data-i18n="password_rule">At least 8 characters with letters and numbers.</small></label>
+    <button class="btn" data-i18n="save_password">Save password</button>
+  </form>
+</dialog>
+{% endblock %}

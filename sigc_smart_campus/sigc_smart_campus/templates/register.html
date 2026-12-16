@@ -1,0 +1,28 @@
+{% extends "auth_base.html" %}
+{% block form %}
+<h1>Create account</h1>
+<form id="register-form">
+  <p class="form-error" role="alert" hidden></p>
+  <label>College email ID<input name="email" type="email" placeholder="yourname@{{ domain }}" autocomplete="email" required></label>
+  <label>Full name<input name="name" autocomplete="name" maxlength="80" required></label>
+  <div class="two">
+    <label>I am a<select name="role"><option value="student">Student</option><option value="staff">Staff member</option></select></label>
+    <label>Register or staff number<input name="reg_no" maxlength="30"></label>
+  </div>
+  <div class="two">
+    <label>Department<input name="department" maxlength="80" placeholder="e.g. Computer Science"></label>
+    <label>Mobile number<input name="phone" type="tel" maxlength="15"></label>
+  </div>
+  <label>Password<input name="password" type="password" minlength="8" autocomplete="new-password" required><small>At least 8 characters with letters and numbers.</small></label>
+  <button class="btn big">Email me a code</button>
+  <p class="links"><a href="/login/user">I already have an account</a></p>
+</form>
+<form id="verify-form" hidden>
+  <p class="form-error" role="alert" hidden></p>
+  <p class="notice"></p>
+  <label>6-digit code<input name="code" inputmode="numeric" pattern="\d{6}" maxlength="6" autocomplete="one-time-code" required></label>
+  <button class="btn big">Verify and create account</button>
+  <p class="links"><button type="button" class="link" id="back">Change details or send a new code</button></p>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/auth.js') }}"></script>{% endblock %}

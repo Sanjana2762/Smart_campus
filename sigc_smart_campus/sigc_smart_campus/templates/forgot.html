@@ -1,0 +1,18 @@
+{% extends "auth_base.html" %}
+{% block form %}
+<h1>Reset password</h1>
+<form id="forgot-form">
+  <p class="form-error" role="alert" hidden></p>
+  <label>College email ID<input name="email" type="email" placeholder="yourname@{{ domain }}" required></label>
+  <button class="btn big">Email me a code</button>
+  <p class="links"><a href="/login/user">Back to login</a></p>
+</form>
+<form id="reset-form" hidden>
+  <p class="form-error" role="alert" hidden></p>
+  <p class="notice"></p>
+  <label>6-digit code<input name="code" inputmode="numeric" maxlength="6" required></label>
+  <label>New password<input name="password" type="password" minlength="8" autocomplete="new-password" required></label>
+  <button class="btn big">Save new password</button>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/auth.js') }}"></script>{% endblock %}
